@@ -1,0 +1,3 @@
+﻿@model IEnumerable<Proyecto_Final.Models.Entities.Publicacion>
+@{ ViewData["Title"]="Mis publicaciones"; }
+<div class="container py-4"><div class="d-flex justify-content-between"><h1>Mis publicaciones</h1><a asp-action="Create" class="btn btn-primary">Nueva publicación</a></div><div class="table-responsive"><table class="table"><thead><tr><th>Vehículo</th><th>Precio</th><th>Estado</th><th></th></tr></thead><tbody>@foreach(var p in Model){<tr><td>@p.Vehiculo.Marca.Nombre @p.Vehiculo.Modelo (@p.Vehiculo.Anio)</td><td>₡@p.Precio.ToString("N0")</td><td>@p.Estado</td><td><a asp-action="Details" asp-route-id="@p.PublicacionId">Gestionar</a></td></tr>}</tbody></table></div></div>

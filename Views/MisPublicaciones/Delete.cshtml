@@ -1,0 +1,3 @@
+﻿@model Proyecto_Final.Models.Entities.Publicacion
+@{ ViewData["Title"]="Eliminar publicación"; }
+<div class="container py-4"><h1>Eliminar publicación</h1><p>¿Eliminar @Model.Vehiculo.Marca.Nombre @Model.Vehiculo.Modelo y sus archivos de fotos?</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.PublicacionId"/><button class="btn btn-danger">Confirmar eliminación</button><a asp-action="Index" class="btn btn-secondary">Cancelar</a></form></div>

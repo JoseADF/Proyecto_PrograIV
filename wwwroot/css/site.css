@@ -28,4 +28,5 @@ body {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
-}
+}.vehicle-card-image { height: 210px; object-fit: cover; }
+.vehicle-detail-image { max-height: 500px; object-fit: contain; }
