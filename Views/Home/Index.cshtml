@@ -1,8 +1,15 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@model Proyecto_Final.ViewModels.CatalogoBusquedaVM
+@{ ViewData["Title"] = "Vehículos disponibles"; }
+<div class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h1 class="mb-0">Vehículos disponibles</h1>
+        <span id="estado-tiempo-real" class="badge bg-secondary">Conectando…</span>
+    </div>
+    <div id="catalogo" data-url="@Url.Action("Catalogo", "Home")">
+        <partial name="_Catalogo" model="Model" />
+    </div>
 </div>
+@section Scripts {
+    <script src="~/lib/microsoft-signalr/signalr.min.js"></script>
+    <script src="~/js/catalogo.js" asp-append-version="true"></script>
+}

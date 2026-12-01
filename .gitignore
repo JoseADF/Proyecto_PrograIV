@@ -485,3 +485,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Script con hash de la cuenta admin (no versionar)
+BaseDeDatos/04_CrearUsuarioAdmin.sql
+
+# Fotos subidas por los usuarios (no versionar; se conserva solo la carpeta)
+wwwroot/uploads/vehiculos/*
+!wwwroot/uploads/vehiculos/.gitkeep

@@ -333,11 +333,11 @@ SET IDENTITY_INSERT [dbo].[MensajesContacto] OFF
 GO
 SET IDENTITY_INSERT [dbo].[Publicaciones] ON 
 GO
-INSERT [dbo].[Publicaciones] ([PublicacionId], [VehiculoId], [UsuarioId], [Precio], [Descripcion], [Ubicacion], [Estado], [FechaPublicacion], [FechaActualizacion]) VALUES (1, 2, 4, CAST(28500.00 AS Decimal(18, 2)), N'Único dueño, mantenimientos al día en agencia.', N'Heredia', N'Activa', CAST(N'2026-11-22T18:40:36.0000000' AS DateTime2), NULL)
+INSERT [dbo].[Publicaciones] ([PublicacionId], [VehiculoId], [UsuarioId], [Precio], [Descripcion], [Ubicacion], [Estado], [FechaPublicacion], [FechaActualizacion]) VALUES (1, 2, 4, CAST(14250000.00 AS Decimal(18, 2)), N'Único dueño, mantenimientos al día en agencia.', N'Heredia', N'Activa', CAST(N'2026-11-22T18:40:36.0000000' AS DateTime2), NULL)
 GO
-INSERT [dbo].[Publicaciones] ([PublicacionId], [VehiculoId], [UsuarioId], [Precio], [Descripcion], [Ubicacion], [Estado], [FechaPublicacion], [FechaActualizacion]) VALUES (2, 3, 4, CAST(14200.00 AS Decimal(18, 2)), N'Excelente estado, listo para traspaso.', N'Heredia', N'Activa', CAST(N'2026-11-22T18:40:36.0000000' AS DateTime2), NULL)
+INSERT [dbo].[Publicaciones] ([PublicacionId], [VehiculoId], [UsuarioId], [Precio], [Descripcion], [Ubicacion], [Estado], [FechaPublicacion], [FechaActualizacion]) VALUES (2, 3, 4, CAST(7100000.00 AS Decimal(18, 2)), N'Excelente estado, listo para traspaso.', N'Heredia', N'Activa', CAST(N'2026-11-22T18:40:36.0000000' AS DateTime2), NULL)
 GO
-INSERT [dbo].[Publicaciones] ([PublicacionId], [VehiculoId], [UsuarioId], [Precio], [Descripcion], [Ubicacion], [Estado], [FechaPublicacion], [FechaActualizacion]) VALUES (3, 4, 4, CAST(31900.00 AS Decimal(18, 2)), N'Ideal para trabajo y campo, llantas nuevas.', N'Heredia', N'Inactiva', CAST(N'2026-11-22T18:40:36.0000000' AS DateTime2), NULL)
+INSERT [dbo].[Publicaciones] ([PublicacionId], [VehiculoId], [UsuarioId], [Precio], [Descripcion], [Ubicacion], [Estado], [FechaPublicacion], [FechaActualizacion]) VALUES (3, 4, 4, CAST(15950000.00 AS Decimal(18, 2)), N'Ideal para trabajo y campo, llantas nuevas.', N'Heredia', N'Inactiva', CAST(N'2026-11-22T18:40:36.0000000' AS DateTime2), NULL)
 GO
 SET IDENTITY_INSERT [dbo].[Publicaciones] OFF
 GO
