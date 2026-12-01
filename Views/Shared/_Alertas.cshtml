@@ -1,0 +1,3 @@
+@* Mensajes de éxito o error enviados por TempData; no muestra nada si están vacíos *@
+@if (TempData["Ok"] is string ok && !string.IsNullOrWhiteSpace(ok)) { <div class="alert alert-success">@ok</div> }
+@if (TempData["Error"] is string err && !string.IsNullOrWhiteSpace(err)) { <div class="alert alert-danger">@err</div> }

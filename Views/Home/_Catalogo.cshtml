@@ -1,0 +1,88 @@
+@model Proyecto_Final.ViewModels.CatalogoBusquedaVM
+@functions {
+    // Marca como seleccionada la opción que coincide con el filtro actual
+    static IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> Sel(IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> items, object? valor)
+    {
+        var v = valor switch { null => null, decimal d => d.ToString(System.Globalization.CultureInfo.InvariantCulture), _ => valor.ToString() };
+        return items.Select(i => new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(i.Text, i.Value, i.Value == v));
+    }
+}
+<form id="form-filtros" method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Marca</label>
+        <select name="MarcaId" class="form-select" asp-items="Sel(Model.Marcas, Model.MarcaId)"><option value="">Todas</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Modelo</label>
+        @* Búsqueda parcial (.Contains) con sugerencias de los modelos publicados *@
+        <input name="Modelo" class="form-control" list="lista-modelos" value="@Model.Modelo" placeholder="Escriba el modelo" autocomplete="off" />
+        <datalist id="lista-modelos">@foreach (var m in Model.Modelos) { <option value="@m.Value"></option> }</datalist>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Tipo</label>
+        <select name="TipoId" class="form-select" asp-items="Sel(Model.Tipos, Model.TipoId)"><option value="">Todos</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Transmisión</label>
+        <select name="TransmisionId" class="form-select" asp-items="Sel(Model.Transmisiones, Model.TransmisionId)"><option value="">Todas</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Combustible</label>
+        <select name="CombustibleId" class="form-select" asp-items="Sel(Model.Combustibles, Model.CombustibleId)"><option value="">Todos</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Ubicación</label>
+        <select name="Ubicacion" class="form-select" asp-items="Sel(Model.Ubicaciones, Model.Ubicacion)"><option value="">Todas</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Año desde</label>
+        <select name="AnioDesde" class="form-select" asp-items="Sel(Model.Anios, Model.AnioDesde)"><option value="">Cualquiera</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Año hasta</label>
+        <select name="AnioHasta" class="form-select" asp-items="Sel(Model.Anios, Model.AnioHasta)"><option value="">Cualquiera</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Kilometraje</label>
+        <select name="KmMax" class="form-select" asp-items="Sel(Model.Kilometrajes, Model.KmMax)"><option value="">Cualquiera</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Precio mínimo</label>
+        <select name="PrecioMin" class="form-select" asp-items="Sel(Model.Precios, Model.PrecioMin)"><option value="">Sin mínimo</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small mb-1">Precio máximo</label>
+        <select name="PrecioMax" class="form-select" asp-items="Sel(Model.Precios, Model.PrecioMax)"><option value="">Sin máximo</option></select>
+    </div>
+    <div class="col-6 col-md-3 col-lg-2 d-flex align-items-end">
+        <a asp-action="Index" id="limpiar-filtros" class="btn btn-outline-secondary w-100">Limpiar filtros</a>
+    </div>
+    <noscript><div class="col-12"><button class="btn btn-primary">Buscar</button></div></noscript>
+</form>
+
+<p class="text-muted small mb-3">@Model.Resultados.Count vehículo(s) encontrado(s)</p>
+
+<div class="row g-3">
+    @if (Model.Resultados.Count == 0)
+    {
+        <div class="col-12"><div class="alert alert-info mb-0">No hay vehículos que coincidan con los filtros seleccionados.</div></div>
+    }
+    @foreach (var p in Model.Resultados)
+    {
+        var foto = p.Fotografias.FirstOrDefault(x => x.EsPrincipal)?.RutaArchivo ?? p.Fotografias.OrderBy(x => x.Orden).FirstOrDefault()?.RutaArchivo;
+        <div class="col-sm-6 col-lg-4">
+            <article class="card h-100">
+                @if (foto != null) { <img class="card-img-top vehicle-card-image" src="@foto" alt="@p.Vehiculo.Marca.Nombre @p.Vehiculo.Modelo" /> }
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="h5">@p.Vehiculo.Marca.Nombre @p.Vehiculo.Modelo (@p.Vehiculo.Anio)</h2>
+                        <partial name="_EstadoBadge" model="p.Estado" />
+                    </div>
+                    <p>@p.Ubicacion · @p.Vehiculo.Kilometraje.ToString("N0") km</p>
+                    <p class="fw-bold">₡@p.Precio.ToString("N0")</p>
+                    <a asp-action="Details" asp-route-id="@p.PublicacionId" class="btn btn-outline-primary">Ver detalle</a>
+                </div>
+            </article>
+        </div>
+    }
+</div>

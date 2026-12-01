@@ -1,0 +1,3 @@
+﻿@model IEnumerable<Proyecto_Final.Models.Entities.MensajeContacto>
+@{ ViewData["Title"]="Mis mensajes recibidos"; }
+<div class="container py-4"><h1>Mis mensajes</h1>@if(!Model.Any()){<p>No tienes mensajes.</p>}<div class="list-group">@foreach(var m in Model){<article class="list-group-item"><div class="d-flex justify-content-between"><strong>@m.Asunto</strong><small>@m.FechaEnvio.ToLocalTime()</small></div><p>@m.Contenido</p><small>De @m.Remitente.NombreCompleto · @m.Publicacion.Vehiculo.Modelo</small></article>}</div></div>

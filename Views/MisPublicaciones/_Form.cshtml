@@ -1,0 +1,84 @@
+@model Proyecto_Final.ViewModels.PublicacionFormVM
+@{ var editando = Model.PublicacionId > 0; var action = editando ? "Edit" : "Create"; }
+<form asp-action="@action" method="post" enctype="multipart/form-data" class="row g-3" id="form-publicacion">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="PublicacionId" type="hidden" />
+
+    <div class="col-md-6">
+        <label asp-for="MarcaId" class="form-label">Marca</label>
+        <select asp-for="MarcaId" asp-items="Model.Marcas" class="form-select"><option value="">Seleccione</option></select>
+        <span asp-validation-for="MarcaId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Modelo" class="form-label">Modelo</label>
+        <input asp-for="Modelo" class="form-control" placeholder="Escriba el modelo" />
+        <span asp-validation-for="Modelo" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="TipoVehiculoId" class="form-label">Tipo</label>
+        <select asp-for="TipoVehiculoId" asp-items="Model.Tipos" class="form-select"><option value="">Seleccione</option></select>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="CombustibleId" class="form-label">Combustible</label>
+        <select asp-for="CombustibleId" asp-items="Model.Combustibles" class="form-select"><option value="">Seleccione</option></select>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="TransmisionId" class="form-label">Transmisión</label>
+        <select asp-for="TransmisionId" asp-items="Model.Transmisiones" class="form-select"><option value="">Seleccione</option></select>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Anio" class="form-label">Año</label>
+        <select asp-for="Anio" asp-items="Model.Anios" class="form-select"><option value="">Seleccione</option></select>
+        <span asp-validation-for="Anio" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="Kilometraje" class="form-label">Kilometraje</label>
+        <div class="input-group">
+            <input asp-for="Kilometraje" type="number" min="0" step="1" class="form-control" data-formato="km" />
+            <span class="input-group-text">km</span>
+        </div>
+        <div class="form-text" data-vista-previa="Kilometraje"></div>
+        <span asp-validation-for="Kilometraje" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Precio" class="form-label">Precio</label>
+        <div class="input-group">
+            <span class="input-group-text">₡</span>
+            <input asp-for="Precio" type="number" min="1" step="1" class="form-control" data-formato="colones" value="@(Model.Precio > 0 ? Model.Precio.ToString("0", System.Globalization.CultureInfo.InvariantCulture) : "")" />
+        </div>
+        <div class="form-text" data-vista-previa="Precio"></div>
+        <span asp-validation-for="Precio" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Color" class="form-label">Color</label>
+        <select asp-for="Color" asp-items="Model.Colores" class="form-select"><option value="">Seleccione</option></select>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="Ubicacion" class="form-label">Ubicación (provincia)</label>
+        <select asp-for="Ubicacion" asp-items="Model.Ubicaciones" class="form-select"><option value="">Seleccione</option></select>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="CaracteristicasAdicionales" class="form-label">Características adicionales</label>
+        <textarea asp-for="CaracteristicasAdicionales" class="form-control"></textarea>
+    </div>
+    <div class="col-12">
+        <label asp-for="Descripcion" class="form-label">Descripción</label>
+        <textarea asp-for="Descripcion" class="form-control" rows="4"></textarea>
+    </div>
+    <div class="col-12">
+        <label asp-for="Fotos" class="form-label">@(editando ? "Agregar fotos" : "Fotos (1 a 10)")</label>
+        <input asp-for="Fotos" type="file" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control" />
+        <div class="form-text">JPG, PNG o WEBP, máximo 5 MB por imagen.</div>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-primary">Guardar publicación</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/publicacion-form.js" asp-append-version="true"></script>
+}
